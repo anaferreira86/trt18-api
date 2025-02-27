@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: TRT-18 Jurisprudence Extraction API
+  description: API para extração de jurisprudência da 3ª Turma do TRT-18.
+  version: 1.0.0
+servers:
+  - url: https://SUA-URL-PUBLICA.com
+    description: Servidor de produção
+paths:
+  /extract-jurisprudence:
+    post:
+      summary: Extrai e cita jurisprudência do TRT-18 (3ª Turma)
+      description: Retorna jurisprudências aplicáveis com base em detalhes do caso.
+      operationId: extractJurisprudenceTRT18
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                caseDetails:
+                  type: string
+                  description: Resumo da questão jurídica no caso trabalhista.
+                  example: "Reconhecimento de vínculo empregatício para motoristas de aplicativo."
+                jurisprudenceScope:
+                  type: string
+                  description: Define o escopo da busca jurisprudencial.
+                  example: "Decisões da 3ª Turma do TRT-18 sobre trabalho em plataformas digitais."
+                citationFormat:
+                  type: string
+                  enum: ["summary", "transcription", "full_reference"]
+                  description: Formato da citação da jurisprudência.
+                  example: "full_reference"
+      responses:
+        "200":
+          description: Jurisprudência encontrada com sucesso.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jurisprudence:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        caseId:
+                          type: string
+                          description: Número de identificação do caso.
+                          example: "RO 0001234-56.2023.5.18.0000"
+                        summary:
+                          type: string
+                          description: Resumo breve da decisão.
+                          example: "Vínculo empregatício não reconhecido por falta de subordinação."
+                        citation:
+                          type: string
+                          description: Citação formatada da jurisprudência.
+                          example: "TRT-18, 3ª Turma, RO 0001234-56.2023.5.18.0000."
+        "400":
+          description: Requisição inválida.
+        "500":
+          description: Erro interno no servidor.
